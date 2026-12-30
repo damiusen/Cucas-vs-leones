@@ -210,10 +210,11 @@
     j.jugadores = j.jugadores.filter(function (p) { return p.bot || p.con || Date.now() - p.sinSenal < 60000; });
     j.jugadores.forEach(function (p) { p.espera = van.indexOf(p) < 0; p.rol = null; p.botSuplente = null; });
     // Rotación: son leones las personas presentes que menos veces lo fueron; empates al azar.
-    function turno(p) { return p.bot ? 2 : (p.con ? 0 : 1); }
+    // Si hay tan pocas personas que les tocaría siempre (jugar solo con bots), alternan: una de león, una de cuca.
+    var n = CL.cuantosLeones(van.length), pocas = van.filter(function (p) { return !p.bot; }).length <= n;
+    function turno(p) { return p.bot ? 2 : (pocas && p.ultimoLeon ? 3 : (p.con ? 0 : 1)); }
     var orden = CL.barajar(van, Math.random).sort(function (a, b) { return turno(a) - turno(b) || a.vecesLeon - b.vecesLeon; });
-    var n = CL.cuantosLeones(van.length);
-    orden.forEach(function (p, i) { p.rol = i < n ? 'leon' : 'cuca'; if (i < n) p.vecesLeon++; });
+    orden.forEach(function (p, i) { p.ultimoLeon = i < n; p.rol = i < n ? 'leon' : 'cuca'; if (i < n) p.vecesLeon++; });
     if (j.config.metaAuto) j.config.meta = CL.metaSugerida(van.length);
     j.fin = null;
     j.sim = new CL.Sim(van.map(function (p) { return { id: p.id, rol: p.rol }; }),
