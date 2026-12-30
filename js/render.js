@@ -183,7 +183,7 @@
   };
   Render.prototype.vaciar = function () { this.sellos = {}; this.nSellos = 0; this.fondoClave = ''; this.salaClave = ''; this.sellosComunes(); };
 
-  Render.prototype.controlar = function () {
+  Render.prototype.controlar = function (juego) {
     var a = performance.now(), d = a - this.reloj0; this.reloj0 = a;
     if (d > 250 || d <= 0) return;                  // pestaña tapada o fondo recién armado
     this.media += (d - this.media) * 0.03;
@@ -191,7 +191,7 @@
     // Saltear cuadros solo si de verdad no llega: una pantalla de 30 Hz ronda los 33 ms y anda bien.
     if (this.muestras > 150 && this.media > (this.calidad === 2 ? 24 : 42) && this.calidad > 0) {
       this.calidad--; this.muestras = 0; this.media = 20; this.medir();
-    } else if (this.muestras > 600 && this.media < 18.5 && this.calidad < 2 && (this.subidas || 0) < 2) {
+    } else if ((juego.fase === 'sala' || juego.fase === 'roles') && this.muestras > 200 && this.media < 18.5 && this.calidad < 2 && (this.subidas || 0) < 2) {
       this.subidas = (this.subidas || 0) + 1; this.calidad++; this.muestras = 0; this.medir();   // fue un atasco pasajero
     }
   };
@@ -261,7 +261,7 @@
   // =====================================================================
   Render.prototype.cuadro = function (juego, dt) {
     var a = performance.now();
-    this.controlar();
+    this.controlar(juego);
     dt = lim(dt || 0.016, 0, 0.1);
     if (this.calidad === 0) {                        // 30 fps parejos en vez de tirones
       this.salto = !this.salto; this.dtPend += dt;

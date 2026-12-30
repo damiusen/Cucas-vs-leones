@@ -131,8 +131,8 @@
     if (!so || peer._vigia) return;
     peer._vigia = setInterval(function () {
       if (peer.destroyed || self.peer !== peer) { clearInterval(peer._vigia); return; }
-      if (peer.disconnected) { eco = 0; return; }
-      if (eco && Date.now() - eco > 10000) { eco = 0; peer.disconnect(); return; }
+      if (peer.disconnected) { if (eco) eco = Date.now(); return; }
+      if (eco && Date.now() - eco > 10000) { eco = Date.now(); peer.disconnect(); return; }
       try { so.send({ type: 'CANDIDATE', dst: peer.id, payload: { connectionId: 'eco' } }); } catch (e) {}
     }, 3000);
     so.on('message', function (m) {
@@ -293,6 +293,8 @@
       tirar(a);
       if (self.intento === a) self.intento = null;
       if (era) self.actual = null;
+      // La sala ya no existe y hace rato que no llega nada: no hay nada que esperar de la conexión vieja.
+      if (estado === 'sin-sala' && self.actual && Date.now() - self._visto > 20000) { tirar(self.actual); self.actual = null; }
       if (self.actual) { if (self.estado === 'lista') return; }      // la vieja revivió: no hace falta otra
       else self._pone(estado || (self._alguna ? 'perdida' : 'conectando'));
       if (self.intento) return;

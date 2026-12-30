@@ -154,7 +154,7 @@
     root.addEventListener('orientationchange', function () { medir(); setTimeout(medir, 120); setTimeout(medir, 450); });
     if (root.visualViewport) root.visualViewport.addEventListener('resize', medir);
     doc.addEventListener('visibilitychange', function () {
-      if (doc.visibilityState === 'hidden') self.soltarTodo(); else { self.despierto(); medir(); }
+      if (doc.visibilityState === 'hidden') self.soltarTodo(); else { self.despierto(); medir(); if (self.pad) self.saludar(); }
     });
     root.addEventListener('blur', function () { self.soltarTodo(); });
     // El primer toque sirve para el audio, la pantalla completa y que no se apague.

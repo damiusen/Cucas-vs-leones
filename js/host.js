@@ -24,6 +24,7 @@
     };
     this.render = new CL.Render(this.canvas);
     this.ui = new CL.Pantallas(raiz.querySelector('.pantallas'));
+    var gira = root.document.createElement('div'); gira.className = 'gira-tele'; gira.textContent = 'Girá el celular y tocá la pantalla'; raiz.appendChild(gira);
 
     this.ui.alPremio = function () { CL.Audio.sfx('premio'); };
     CL.Audio.desbloquear();        // hay teles que dejan sonar sin tocar nada

@@ -109,3 +109,9 @@
 .aviso.sonido { left: 40px; } .aviso.red { right: 40px; border-color: var(--rojo); }
 .aviso.chico { right: auto; left: 28px; padding: 4px; height: auto; flex-direction: column; font-size: 17px; opacity: .9; }
 .aviso.chico canvas { margin: 0; }
+
+/* Plan B: un celular haciendo de pantalla, todavía en vertical */
+.gira-tele { display: none; }
+@media (orientation: portrait) {
+  .gira-tele { display: block; position: absolute; left: 0; right: 0; bottom: 12%; padding: 0 20px; text-align: center; color: #fffaf0; font: 30px "Lilita One", "Arial Black", sans-serif; }
+}
