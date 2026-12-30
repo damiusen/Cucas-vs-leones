@@ -1,0 +1,36 @@
+/* Base compartida por la tele y el celular: fuente, reset y paleta. */
+@font-face {
+  font-family: "Lilita One";
+  src: url("../vendor/lilita-one.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: block;
+}
+:root {
+  --tinta: #1c2340;
+  --celeste: #74c7ec;
+  --celeste-claro: #bfe6f7;
+  --noche: #22356b;
+  --blanco: #fffaf0;
+  --dorado: #f6b40e;
+  --dorado-oscuro: #c47f00;
+  --rojo: #d7263d;
+  --rojo-oscuro: #96142a;
+  --pasto: #7cb85c;
+  --asfalto: #6d7488;
+  --vereda: #d9d2c3;
+  --letra: "Lilita One", "Arial Black", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background: var(--tinta); color: var(--blanco);
+  font-family: var(--letra); font-weight: 400; line-height: 1.1;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, p, ol, ul, figure { margin: 0; padding: 0; font-weight: 400; }
+ol, ul { list-style: none; }
+button, input { font: inherit; color: inherit; border-radius: 0; margin: 0; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+canvas, img { display: block; }
+[hidden] { display: none !important; }
